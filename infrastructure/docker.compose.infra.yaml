@@ -1,0 +1,21 @@
+services:
+  postgres-db:
+    image: postgres:latest
+    container_name: knowledge-tracer-db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: psql
+      POSTGRES_DB: KnowledgeTracerDB
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/
+    networks:
+      - knowledge-tracer-network
+
+networks:
+  knowledge-tracer-network: 
+
+volumes:
+  pgdata:
