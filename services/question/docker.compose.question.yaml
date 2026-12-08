@@ -1,0 +1,34 @@
+services:
+  postgres-db:
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  question:
+    container_name: question-service
+    build:
+      context: ../services/question
+    environment:
+      DATABASE_URL: ${QUESTION_DATABASE_URL:?Set QUESTION_DATABASE_URL in .env}
+    ports:
+      - "127.0.0.1:9700:9700"
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    networks:
+      - knowledge-tracer-network
+
+  tutor:
+    container_name: tutor-service
+    build:
+      context: ../services/tutor
+    environment:
+      QUESTION_SERVICE_URL: http://question:9700
+    ports:
+      - "127.0.0.1:9710:9710"
+    depends_on:
+      - question
+    networks:
+      - knowledge-tracer-network

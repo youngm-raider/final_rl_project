@@ -26,6 +26,8 @@ CREATE TABLE questions (
             AND expected_time_sec < 'Infinity'::DOUBLE PRECISION
         ),
 
+    is_assessment BOOLEAN NOT NULL DEFAULT FALSE,
+
     correct_option_idx INTEGER NOT NULL CHECK (correct_option_idx >= 0),
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 

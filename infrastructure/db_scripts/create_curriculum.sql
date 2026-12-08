@@ -62,3 +62,62 @@ CREATE INDEX idx_concept_prerequisites_reverse
     );
 
 COMMIT;
+
+
+BEGIN;
+
+DO $$
+DECLARE
+    new_curriculum_id BIGINT;
+BEGIN
+    INSERT INTO curricula (domain_name, version, description)
+    VALUES (
+        'Reinforcement Learning',
+        1,
+        'From the agent-environment loop to Q-learning, DQN, PPO, and evaluation for adaptive tutoring.'
+    )
+    RETURNING curriculum_id INTO new_curriculum_id;
+
+    INSERT INTO concepts (
+        curriculum_id, concept_id, name, description,
+        base_learning_rate, base_stability_hrs
+    )
+    SELECT new_curriculum_id, seed.concept_id, seed.name, seed.description, 0.15, 36.0
+    FROM (VALUES
+        (0,  'agent_environment_loop',           'Identify observations, actions, rewards, and episode boundaries.'),
+        (1,  'multi_armed_bandits',              'Estimate the expected reward of actions in a problem without state transitions.'),
+        (2,  'exploration_exploitation',         'Balance trying uncertain actions with choosing known good actions using epsilon-greedy selection.'),
+        (3,  'markov_decision_processes',        'Model states, actions, transition probabilities, and rewards; explain the Markov property.'),
+        (4,  'returns_and_discounting',          'Compute discounted returns and explain how gamma changes the value of future rewards.'),
+        (5,  'policies_and_value_functions',     'Distinguish a policy from state values V and action values Q.'),
+        (6,  'bellman_equations',                'Relate a value to immediate reward and successor values under a policy or optimal control.'),
+        (7,  'dynamic_programming',             'Use a known MDP model for policy evaluation, policy iteration, and value iteration.'),
+        (8,  'monte_carlo_prediction',          'Estimate a policy value by averaging sampled returns from completed episodes.'),
+        (9,  'temporal_difference_learning',    'Update a value estimate with TD(0), bootstrapping from the next state.'),
+        (10, 'sarsa',                            'Update action values using the next action actually selected by the behavior policy.'),
+        (11, 'q_learning',                       'Learn off-policy using the maximum estimated action value at the next state.'),
+        (12, 'value_function_approximation',     'Approximate values with features or neural networks and train the estimator using TD errors.'),
+        (13, 'deep_q_networks',                  'Explain how experience replay and target networks help stabilize neural Q-learning.'),
+        (14, 'policy_gradients',                 'Use sampled returns in REINFORCE to estimate gradients of a stochastic policy.'),
+        (15, 'actor_critic',                     'Train an actor with a learned critic and interpret advantage relative to a state-value baseline.'),
+        (16, 'generalized_advantage_estimation', 'Combine TD errors across horizons and explain the bias-variance trade-off controlled by lambda.'),
+        (17, 'proximal_policy_optimization',     'Use estimated advantages and a clipped probability-ratio objective to update a policy.'),
+        (18, 'partial_observability',            'Use interaction history or a belief state when learner mastery is not directly observable.'),
+        (19, 'adaptive_tutoring_evaluation',     'Compare Q-learning and PPO with simple baselines on held-out learner episodes and report learning gains across seeds.')
+    ) AS seed(concept_id, name, description);
+
+    -- Each pair is (concept_id, prerequisite_concept_id).
+    INSERT INTO concept_prerequisites (
+        curriculum_id, concept_id, prerequisite_concept_id
+    )
+    SELECT new_curriculum_id, edge.concept_id, edge.prerequisite_concept_id
+    FROM (VALUES
+        (1, 0), (2, 1), (3, 0), (4, 3), (5, 4), (6, 5), (7, 6), (8, 5),
+        (9, 6), (9, 8), (10, 2), (10, 9), (11, 2), (11, 9), (12, 9),
+        (13, 11), (13, 12), (14, 8), (15, 12), (15, 14), (16, 15),
+        (17, 16), (18, 3), (19, 11), (19, 17), (19, 18)
+    ) AS edge(concept_id, prerequisite_concept_id);
+END;
+$$;
+
+COMMIT;

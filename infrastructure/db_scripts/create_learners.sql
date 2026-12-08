@@ -1,6 +1,6 @@
 BEGIN;
 
-CREATE TABLE learners (
+CREATE TABLE IF NOT EXISTS learners (
     learner_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     learner_key UUID NOT NULL DEFAULT gen_random_uuid() UNIQUE,
 
@@ -10,7 +10,12 @@ CREATE TABLE learners (
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE learning_sessions (
+-- Existing learners and simulator inserts may omit a display name.
+ALTER TABLE learners
+    ADD COLUMN IF NOT EXISTS name TEXT
+        CONSTRAINT learners_name_check CHECK (name ~ '[^[:space:]]');
+
+CREATE TABLE IF NOT EXISTS learning_sessions (
     session_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     learner_id BIGINT NOT NULL,
     curriculum_id BIGINT NOT NULL,
@@ -41,7 +46,7 @@ CREATE TABLE learning_sessions (
         REFERENCES curricula (curriculum_id)
 );
 
-CREATE TABLE session_goals (
+CREATE TABLE IF NOT EXISTS session_goals (
     session_id BIGINT NOT NULL,
     curriculum_id BIGINT NOT NULL,
     concept_id INTEGER NOT NULL,
@@ -58,13 +63,13 @@ CREATE TABLE session_goals (
         REFERENCES concepts (curriculum_id, concept_id)
 );
 
-CREATE INDEX idx_learning_sessions_learner_started
+CREATE INDEX IF NOT EXISTS idx_learning_sessions_learner_started
     ON learning_sessions (learner_id, started_at);
 
-CREATE INDEX idx_learning_sessions_curriculum
+CREATE INDEX IF NOT EXISTS idx_learning_sessions_curriculum
     ON learning_sessions (curriculum_id);
 
-CREATE INDEX idx_session_goals_concept
+CREATE INDEX IF NOT EXISTS idx_session_goals_concept
     ON session_goals (curriculum_id, concept_id);
 
 COMMIT;

@@ -13,7 +13,8 @@ Reward (r): Formulated around learning gains, task completion time, engagement, 
 - Help me build out this project.
 - Offer a better alternative if any are available to the way I want to design the system
 - You can edit this file to save requirements that need to be kept long-term as we progress through this project
-- Ask before editing any files.
+- Focus on the backend and verify its endpoints before implementing the frontend.
+- Ask for permission before creating any new files.
 
 
 

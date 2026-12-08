@@ -1,0 +1,48 @@
+# Local credentials and machine settings
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+/.aws/
+/.codex/
+/.agents/
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Dependencies, caches, and build output
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+/build/
+*.log
+
+# Local notes, command snippets, and obsolete prototypes
+/.save.md
+/chat.md
+/curriculum_dag.md
+/curl
+/docker
+/db.py
+/trainer.py
+/sql.sql
+/tool_test.txt
+/services/question/.run_docker
+/infrastructure/db_scripts/SELECT curriculum_id,.sql
+/tutor_service/tutor.py
+
+# Local database test and its helpers
+/tests/db_tests.py
+/infrastructure/db/db.py
+/infrastructure/db/k_db.py
