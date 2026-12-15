@@ -1,7 +1,8 @@
 from datetime import datetime
-from typing import Annotated
+from typing import Annotated, Literal
+from unicodedata import normalize
 
-from pydantic import BaseModel, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
 class TestQuestionsRequest(BaseModel):
     curriculum_id: int
@@ -71,6 +72,8 @@ class LearnersResponse(BaseModel):
 class LearnerConceptMetrics(BaseModel):
     recorded_responses: int
     mastery_estimates: list[float]
+    latest_estimated_retention: float | None
+    latest_estimated_at: datetime | None
 
 
 class CurriculumConcept(BaseModel):
@@ -83,3 +86,78 @@ class CurriculumConcept(BaseModel):
 
 class CurriculumConceptsResponse(BaseModel):
     concepts: list[CurriculumConcept]
+
+
+Difficulty = Literal['easy', 'medium', 'hard']
+ChoiceIndex = Annotated[int, Field(strict=True, ge=0, le=3)]
+QuestionId = Annotated[int, Field(strict=True, gt=0)]
+ConceptId = Annotated[int, Field(strict=True, ge=0, le=2**31 - 1)]
+ChoiceText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
+
+
+def question_text_key(value: str) -> str:
+    return ' '.join(normalize('NFKC', value).casefold().split())
+
+
+class LiveQuestionRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    curriculum_id: Annotated[int, Field(strict=True, gt=0, le=2**63 - 1)] = 1
+    concept_id: ConceptId
+    difficulty: Difficulty
+
+
+class LiveQuestionChoices(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    question_title: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1200)]
+    answers: list[ChoiceText] = Field(min_length=4, max_length=4)
+
+    @field_validator('answers')
+    @classmethod
+    def validate_distinct_answers(cls, answers: list[str]) -> list[str]:
+        if len({question_text_key(answer) for answer in answers}) != len(answers):
+            raise ValueError('The four answers must be distinct.')
+        return answers
+
+
+class GeneratedLiveQuestion(LiveQuestionChoices):
+    question_correct_index: ChoiceIndex
+
+
+class LearnerLiveQuestion(LiveQuestionChoices):
+    question_id: QuestionId
+    concept_id: ConceptId
+    difficulty: Difficulty
+
+
+class StoredLiveQuestion(LearnerLiveQuestion):
+    question_correct_index: ChoiceIndex
+
+
+class LiveQuestionFile(BaseModel):
+    questions: list[StoredLiveQuestion]
+
+    @field_validator('questions')
+    @classmethod
+    def validate_unique_ids(cls, questions: list[StoredLiveQuestion]) -> list[StoredLiveQuestion]:
+        if len({question.question_id for question in questions}) != len(questions):
+            raise ValueError('Question IDs must be unique.')
+        return questions
+
+
+class LiveAttempt(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    learner_id: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=128)]
+    question_id: QuestionId
+    learner_selected_index: ChoiceIndex
+
+
+class LiveAttemptFile(BaseModel):
+    attempts: list[LiveAttempt]
+
+
+class LiveAttemptResult(BaseModel):
+    question_id: QuestionId
+    correct: bool

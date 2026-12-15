@@ -2,10 +2,12 @@ from math import exp, log
 from os import getenv
 
 from fastapi import FastAPI, HTTPException
-from httpx import AsyncClient, HTTPError
+from fastapi.responses import JSONResponse
+from httpx import AsyncClient, HTTPError, TimeoutException
 from pydantic import BaseModel, Field
 
 QUESTION_SERVICE_URL = getenv("QUESTION_SERVICE_URL", "http://127.0.0.1:9700")
+LIVE_QUESTION_SERVICE_URL = getenv("LIVE_QUESTION_SERVICE_URL", "http://127.0.0.1:9730")
 
 app = FastAPI()
 
@@ -87,6 +89,27 @@ async def practice_questions(request: PracticeQuestionsRequest):
         "difficulty_tiers": request.difficulty_tiers,
         "limit_per_concept": 6,
     })
+
+
+async def request_live_question_service(path: str, body: dict):
+    try:
+        async with AsyncClient(base_url=LIVE_QUESTION_SERVICE_URL, timeout=65) as client:
+            response = await client.post(path, json=body)
+            return JSONResponse(response.json(), status_code=response.status_code)
+    except TimeoutException as exc:
+        raise HTTPException(status_code=504, detail='The live question service timed out.') from exc
+    except (HTTPError, ValueError) as exc:
+        raise HTTPException(status_code=502, detail='The live question service is unavailable.') from exc
+
+
+@app.post('/live_questions', status_code=201)
+async def live_questions(request: dict):
+    return await request_live_question_service('/questions', request)
+
+
+@app.post('/live_attempts')
+async def live_attempts(request: dict):
+    return await request_live_question_service('/attempts', request)
 
 
 def main():

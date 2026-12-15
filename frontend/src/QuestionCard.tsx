@@ -24,11 +24,13 @@ type QuestionCardProps = {
 
 const difficultyLabels: Record<number, string> = { 1: 'Easy', 2: 'Medium', 3: 'Hard' }
 
+export function QuestionDifficultyLabel({ tier }: { tier: number }) {
+  return difficultyLabels[tier] ?? `Tier ${tier}`
+}
+
 export default function QuestionCard({
   question, conceptName, currentIndex, total, selected, onSelect, onPrevious, onSubmit,
 }: QuestionCardProps) {
-  const difficulty = difficultyLabels[question.difficulty_tier] ?? `Tier ${question.difficulty_tier}`
-
   return (
     <Paper
       component="form"
@@ -41,7 +43,7 @@ export default function QuestionCard({
     >
       <div className="question-meta">
         <Typography variant="body2" color="text.secondary">Question {currentIndex + 1} of {total}</Typography>
-        <Chip size="small" label={difficulty} variant="outlined" />
+        <Chip size="small" label={<QuestionDifficultyLabel tier={question.difficulty_tier} />} variant="outlined" />
       </div>
       <div className="question-prompt">
         <Typography className="concept-label" variant="body2">{conceptName}</Typography>

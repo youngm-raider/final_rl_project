@@ -1,0 +1,8 @@
+curl -fsS http://127.0.0.1:9720/experiments \
+  --json '{
+    "dkt_epochs": 10,
+    "dkt_seed_count": 10,
+    "dqn_seed_count": 0,
+    "include_difficulty": false,
+    "compare_difficulty": false
+  }' | jq .

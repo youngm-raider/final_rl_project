@@ -28,6 +28,9 @@ dist-ssr/
 /build/
 *.log
 
+# Generated trainer reports
+/runs/
+
 # Local notes, command snippets, and obsolete prototypes
 /.save.md
 /chat.md
@@ -35,7 +38,6 @@ dist-ssr/
 /curl
 /docker
 /db.py
-/trainer.py
 /sql.sql
 /tool_test.txt
 /services/question/.run_docker
@@ -46,3 +48,4 @@ dist-ssr/
 /tests/db_tests.py
 /infrastructure/db/db.py
 /infrastructure/db/k_db.py
+files/

@@ -20,19 +20,19 @@ async def initialize_student():
 
 def estimate_prelearn_mastery(model, concept_index, questions, scored_answers):
     """Replay scored answers in chronological order for one learner and curriculum."""
-    concepts_by_question = {
-        question["question_id"]: question["concept_id"] for question in questions
-    }
+    questions_by_id = {question["question_id"]: question for question in questions}
     hidden_state = None
     mastery = None
     for answer in scored_answers:
-        concept_id = concepts_by_question[answer["question_id"]]
+        question = questions_by_id[answer["question_id"]]
+        concept_id = question["concept_id"]
         gaps = torch.tensor([[[
             answer.get("hours_since_last_answer", 0.0),
             answer.get("hours_since_same_concept", 0.0),
         ]]], dtype=torch.float32).log1p()
         mastery, hidden_state = update_rl_belief_state(
             model, hidden_state, concept_index[concept_id], answer["outcome"], gaps,
+            question_difficulty=question.get("irt_difficulty_beta") if model.include_difficulty else None,
         )
 
     if mastery is None:

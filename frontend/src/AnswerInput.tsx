@@ -9,12 +9,13 @@ type AnswerInputProps = {
   labelledBy: string
   options: QuestionOption[]
   selected: number | null
+  disabled?: boolean
   onSelect: (option: number) => void
 }
 
-export default function AnswerInput({ labelledBy, options, selected, onSelect }: AnswerInputProps) {
+export default function AnswerInput({ labelledBy, options, selected, disabled, onSelect }: AnswerInputProps) {
   return (
-    <FormControl fullWidth>
+    <FormControl fullWidth disabled={disabled}>
       <RadioGroup
         aria-labelledby={labelledBy}
         className="answer-options"

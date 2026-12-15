@@ -3,17 +3,20 @@ import type { FormEvent } from 'react'
 import AccountTreeOutlined from '@mui/icons-material/AccountTreeOutlined'
 import AddRounded from '@mui/icons-material/AddRounded'
 import AutoStoriesOutlined from '@mui/icons-material/AutoStoriesOutlined'
+import CompareArrowsRounded from '@mui/icons-material/CompareArrowsRounded'
 import DeleteOutlineRounded from '@mui/icons-material/DeleteOutlineRounded'
 import ExpandMoreRounded from '@mui/icons-material/ExpandMoreRounded'
 import InsightsRounded from '@mui/icons-material/InsightsRounded'
 import PersonOutlineRounded from '@mui/icons-material/PersonOutlineRounded'
 import QuizOutlined from '@mui/icons-material/QuizOutlined'
+import QueryStatsOutlined from '@mui/icons-material/QueryStatsOutlined'
+import ScienceOutlined from '@mui/icons-material/ScienceOutlined'
 import {
   Alert, Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Divider,
   List, ListItemButton, ListItemIcon, ListItemText, Menu, MenuItem, TextField, Tooltip,
 } from '@mui/material'
 
-export type Page = 'practice' | 'map' | 'metrics'
+export type Page = 'practice' | 'map' | 'metrics' | 'simulator' | 'results' | 'comparison'
 
 export type Learner = {
   learner_id: number
@@ -25,6 +28,9 @@ const pages = [
   { id: 'practice', label: 'Practice', Icon: QuizOutlined },
   { id: 'map', label: 'Concept map', Icon: AccountTreeOutlined },
   { id: 'metrics', label: 'Concept metrics', Icon: InsightsRounded },
+  { id: 'simulator', label: 'Simulator', Icon: ScienceOutlined },
+  { id: 'results', label: 'Reports', Icon: QueryStatsOutlined },
+  { id: 'comparison', label: 'Comparison Results', Icon: CompareArrowsRounded },
 ] as const
 
 type NavBarProps = {
@@ -86,8 +92,9 @@ export default function NavBar({
         await onDeleteLearner(dialog.learner.learner_id)
       }
       setDialog(null)
-    } catch {
-      setDialogError(dialog.type === 'add' ? 'Could not add learner. Try again.' : 'Could not delete learner. Try again.')
+    } catch (error) {
+      const fallback = dialog.type === 'add' ? 'Could not add learner. Try again.' : 'Could not delete learner. Try again.'
+      setDialogError(error instanceof Error && !(error instanceof TypeError) ? error.message : fallback)
     } finally {
       setSaving(false)
     }

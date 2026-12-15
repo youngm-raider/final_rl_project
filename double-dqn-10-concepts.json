@@ -1,0 +1,1452 @@
+{
+  "config": {
+    "algorithm": "double-dqn",
+    "architecture": "standard",
+    "seed": 42,
+    "eval_seed": 42,
+    "training_episodes": 1,
+    "practice_budget": 24,
+    "assessment_delay_hours": 24.0,
+    "mastery_half_life_hours": 72,
+    "belief_estimator": "Beta(1, 1) smoothed correctness",
+    "reward": "change in mean estimated mastery",
+    "concept_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      11
+    ],
+    "action_pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        11,
+        1
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        11,
+        3
+      ]
+    ],
+    "in_scope_prerequisites": {
+      "1": [
+        0
+      ],
+      "2": [
+        1
+      ],
+      "3": [
+        0
+      ],
+      "4": [
+        3
+      ],
+      "5": [
+        4
+      ],
+      "6": [
+        5
+      ],
+      "8": [
+        5
+      ],
+      "9": [
+        6,
+        8
+      ],
+      "11": [
+        2,
+        9
+      ]
+    },
+    "learning_rate": 0.001,
+    "gamma": 0.95,
+    "batch_size": 32,
+    "replay_capacity": 10000,
+    "target_update_steps": 100,
+    "epsilon": {
+      "start": 1.0,
+      "minimum": 0.05,
+      "schedule": "linear by episode"
+    },
+    "prelearn_question_ids": [
+      10001,
+      10006,
+      10101,
+      10106,
+      10201,
+      10206,
+      10301,
+      10306,
+      10401,
+      10406,
+      10501,
+      10506,
+      10601,
+      10606,
+      10801,
+      10806,
+      10901,
+      10906,
+      11101,
+      11106
+    ],
+    "assessment_question_ids": [
+      10005,
+      10010,
+      10105,
+      10110,
+      10205,
+      10210,
+      10305,
+      10310,
+      10405,
+      10410,
+      10505,
+      10510,
+      10605,
+      10610,
+      10805,
+      10810,
+      10905,
+      10910,
+      11105,
+      11110
+    ],
+    "practice_question_ids": [
+      10002,
+      10003,
+      10004,
+      10007,
+      10008,
+      10009,
+      10011,
+      10012,
+      10013,
+      10014,
+      10102,
+      10103,
+      10104,
+      10107,
+      10108,
+      10109,
+      10111,
+      10112,
+      10113,
+      10114,
+      10202,
+      10203,
+      10204,
+      10207,
+      10208,
+      10209,
+      10211,
+      10212,
+      10213,
+      10214,
+      10302,
+      10303,
+      10304,
+      10307,
+      10308,
+      10309,
+      10311,
+      10312,
+      10313,
+      10314,
+      10402,
+      10403,
+      10404,
+      10407,
+      10408,
+      10409,
+      10411,
+      10412,
+      10413,
+      10414,
+      10502,
+      10503,
+      10504,
+      10507,
+      10508,
+      10509,
+      10511,
+      10512,
+      10513,
+      10514,
+      10602,
+      10603,
+      10604,
+      10607,
+      10608,
+      10609,
+      10611,
+      10612,
+      10613,
+      10614,
+      10802,
+      10803,
+      10804,
+      10807,
+      10808,
+      10809,
+      10811,
+      10812,
+      10813,
+      10814,
+      10902,
+      10903,
+      10904,
+      10907,
+      10908,
+      10909,
+      10911,
+      10912,
+      10913,
+      10914,
+      11102,
+      11103,
+      11104,
+      11107,
+      11108,
+      11109,
+      11111,
+      11112,
+      11113,
+      11114
+    ]
+  },
+  "training": {
+    "optimizer_updates": 0,
+    "episode_returns": [
+      0.0012878787878788378
+    ]
+  },
+  "uniform": {
+    "summary": {
+      "learners": 60,
+      "mean_prelearn_pct": 68.0,
+      "mean_delayed_pct": 69.83333333333333,
+      "mean_gain_pp": 1.8333333333333333,
+      "gain_sd_pp": 12.941105911869442,
+      "mean_q_learning_delayed_pct": 71.66666666666667,
+      "mean_practice_steps": 24
+    },
+    "learners": [
+      {
+        "learner_seed": 7065588077,
+        "episode_return": 0.025000000000000022,
+        "prelearn_pct": 80.0,
+        "delayed_pct": 75.0,
+        "gain_pp": -5.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7158098856,
+        "episode_return": 0.06166666666666665,
+        "prelearn_pct": 75.0,
+        "delayed_pct": 75.0,
+        "gain_pp": 0.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5298807031,
+        "episode_return": 0.014365079365079358,
+        "prelearn_pct": 80.0,
+        "delayed_pct": 75.0,
+        "gain_pp": -5.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 4412512498,
+        "episode_return": 0.07828282828282829,
+        "prelearn_pct": 45.0,
+        "delayed_pct": 55.0,
+        "gain_pp": 10.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5957049081,
+        "episode_return": 0.08626984126984127,
+        "prelearn_pct": 55.0,
+        "delayed_pct": 60.0,
+        "gain_pp": 5.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7600639469,
+        "episode_return": 0.04570707070707081,
+        "prelearn_pct": 65.0,
+        "delayed_pct": 75.0,
+        "gain_pp": 10.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7139378233,
+        "episode_return": 0.039040404040403986,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 70.0,
+        "gain_pp": 10.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5140450862,
+        "episode_return": 0.006111111111111067,
+        "prelearn_pct": 80.0,
+        "delayed_pct": 55.0,
+        "gain_pp": -25.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 6490385922,
+        "episode_return": 0.04692918192918194,
+        "prelearn_pct": 50.0,
+        "delayed_pct": 95.0,
+        "gain_pp": 45.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7051996137,
+        "episode_return": -0.020128205128205123,
+        "prelearn_pct": 55.0,
+        "delayed_pct": 55.0,
+        "gain_pp": 0.0,
+        "q_learning_delayed_pct": 0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 4780057336,
+        "episode_return": 0.0494444444444444,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 55.0,
+        "gain_pp": -5.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 6717668077,
+        "episode_return": 0.05869047619047607,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 55.0,
+        "gain_pp": -5.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 6231677656,
+        "episode_return": 0.037658730158730225,
+        "prelearn_pct": 70.0,
+        "delayed_pct": 65.0,
+        "gain_pp": -5.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7077869104,
+        "episode_return": 0.05714285714285716,
+        "prelearn_pct": 80.0,
+        "delayed_pct": 85.0,
+        "gain_pp": 5.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 4350489209,
+        "episode_return": 0.05888888888888888,
+        "prelearn_pct": 55.0,
+        "delayed_pct": 65.0,
+        "gain_pp": 10.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7806298169,
+        "episode_return": 0.04046703296703291,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 70.0,
+        "gain_pp": 10.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 6860870171,
+        "episode_return": 0.01670634920634917,
+        "prelearn_pct": 75.0,
+        "delayed_pct": 65.0,
+        "gain_pp": -10.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 6344794246,
+        "episode_return": 0.07237373737373731,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 75.0,
+        "gain_pp": 15.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5278141382,
+        "episode_return": 0.09805555555555556,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 80.0,
+        "gain_pp": 20.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 8270945671,
+        "episode_return": 0.07972222222222225,
+        "prelearn_pct": 70.0,
+        "delayed_pct": 80.0,
+        "gain_pp": 10.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 8455347598,
+        "episode_return": -0.014155844155844144,
+        "prelearn_pct": 70.0,
+        "delayed_pct": 60.0,
+        "gain_pp": -10.0,
+        "q_learning_delayed_pct": 0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5438150020,
+        "episode_return": -0.010277777777777719,
+        "prelearn_pct": 70.0,
+        "delayed_pct": 70.0,
+        "gain_pp": 0.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 4924855990,
+        "episode_return": 0.025000000000000022,
+        "prelearn_pct": 55.0,
+        "delayed_pct": 55.0,
+        "gain_pp": 0.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7611525845,
+        "episode_return": -0.009047619047619082,
+        "prelearn_pct": 75.0,
+        "delayed_pct": 60.0,
+        "gain_pp": -15.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 8145451714,
+        "episode_return": -0.03285714285714292,
+        "prelearn_pct": 75.0,
+        "delayed_pct": 75.0,
+        "gain_pp": 0.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5465413427,
+        "episode_return": 0.044545454545454444,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 60.0,
+        "gain_pp": 0.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 6564997972,
+        "episode_return": 0.012842712842712878,
+        "prelearn_pct": 50.0,
+        "delayed_pct": 65.0,
+        "gain_pp": 15.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 6216969801,
+        "episode_return": 0.05641414141414136,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 70.0,
+        "gain_pp": 10.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7749903887,
+        "episode_return": 0.02793290043290042,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 70.0,
+        "gain_pp": 10.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 6155586603,
+        "episode_return": 0.09869047619047622,
+        "prelearn_pct": 65.0,
+        "delayed_pct": 90.0,
+        "gain_pp": 25.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7585734787,
+        "episode_return": 0.06438672438672444,
+        "prelearn_pct": 65.0,
+        "delayed_pct": 75.0,
+        "gain_pp": 10.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7748640007,
+        "episode_return": 0.010952380952380936,
+        "prelearn_pct": 85.0,
+        "delayed_pct": 65.0,
+        "gain_pp": -20.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5264280791,
+        "episode_return": -0.03503968253968259,
+        "prelearn_pct": 85.0,
+        "delayed_pct": 80.0,
+        "gain_pp": -5.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5918429408,
+        "episode_return": 0.05237762237762239,
+        "prelearn_pct": 40.0,
+        "delayed_pct": 70.0,
+        "gain_pp": 30.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 6413954147,
+        "episode_return": 0.06285714285714283,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 75.0,
+        "gain_pp": 15.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7630137021,
+        "episode_return": 0.0069372294372294085,
+        "prelearn_pct": 80.0,
+        "delayed_pct": 75.0,
+        "gain_pp": -5.0,
+        "q_learning_delayed_pct": 0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7630770629,
+        "episode_return": 0.08130952380952383,
+        "prelearn_pct": 80.0,
+        "delayed_pct": 85.0,
+        "gain_pp": 5.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 4350569003,
+        "episode_return": 0.002182539682539675,
+        "prelearn_pct": 65.0,
+        "delayed_pct": 70.0,
+        "gain_pp": 5.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 6795555923,
+        "episode_return": 0.0007575757575757347,
+        "prelearn_pct": 75.0,
+        "delayed_pct": 65.0,
+        "gain_pp": -10.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 4439144381,
+        "episode_return": 0.030555555555555558,
+        "prelearn_pct": 80.0,
+        "delayed_pct": 60.0,
+        "gain_pp": -20.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 4857824542,
+        "episode_return": 0.010833333333333361,
+        "prelearn_pct": 80.0,
+        "delayed_pct": 80.0,
+        "gain_pp": 0.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5511436474,
+        "episode_return": 0.03749999999999998,
+        "prelearn_pct": 75.0,
+        "delayed_pct": 80.0,
+        "gain_pp": 5.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 4793993323,
+        "episode_return": -0.013055555555555487,
+        "prelearn_pct": 90.0,
+        "delayed_pct": 85.0,
+        "gain_pp": -5.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5362860242,
+        "episode_return": 0.045357142857142874,
+        "prelearn_pct": 70.0,
+        "delayed_pct": 70.0,
+        "gain_pp": 0.0,
+        "q_learning_delayed_pct": 0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7740405104,
+        "episode_return": 0.0803571428571429,
+        "prelearn_pct": 70.0,
+        "delayed_pct": 65.0,
+        "gain_pp": -5.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 4676843880,
+        "episode_return": 0.019484126984126937,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 70.0,
+        "gain_pp": 10.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 8468589357,
+        "episode_return": 0.052857142857142825,
+        "prelearn_pct": 75.0,
+        "delayed_pct": 85.0,
+        "gain_pp": 10.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5251389257,
+        "episode_return": 0.05555555555555558,
+        "prelearn_pct": 65.0,
+        "delayed_pct": 75.0,
+        "gain_pp": 10.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 4428747389,
+        "episode_return": 0.04083333333333328,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 40.0,
+        "gain_pp": -20.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5772597130,
+        "episode_return": 0.009960317460317447,
+        "prelearn_pct": 75.0,
+        "delayed_pct": 55.0,
+        "gain_pp": -20.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7499683183,
+        "episode_return": 0.013484848484848433,
+        "prelearn_pct": 75.0,
+        "delayed_pct": 75.0,
+        "gain_pp": 0.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5899774019,
+        "episode_return": 0.06435064935064938,
+        "prelearn_pct": 65.0,
+        "delayed_pct": 70.0,
+        "gain_pp": 5.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7405596264,
+        "episode_return": 0.013968253968253963,
+        "prelearn_pct": 65.0,
+        "delayed_pct": 55.0,
+        "gain_pp": -10.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 4971913695,
+        "episode_return": -0.016031746031746064,
+        "prelearn_pct": 70.0,
+        "delayed_pct": 70.0,
+        "gain_pp": 0.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7523130628,
+        "episode_return": 0.07474747474747467,
+        "prelearn_pct": 55.0,
+        "delayed_pct": 70.0,
+        "gain_pp": 15.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 6486688458,
+        "episode_return": -0.052142857142857046,
+        "prelearn_pct": 90.0,
+        "delayed_pct": 75.0,
+        "gain_pp": -15.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 6150828849,
+        "episode_return": 0.053333333333333344,
+        "prelearn_pct": 65.0,
+        "delayed_pct": 85.0,
+        "gain_pp": 20.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 8329290823,
+        "episode_return": 0.032016594516594554,
+        "prelearn_pct": 80.0,
+        "delayed_pct": 65.0,
+        "gain_pp": -15.0,
+        "q_learning_delayed_pct": 0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 4795073871,
+        "episode_return": 0.09214285714285708,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 65.0,
+        "gain_pp": 5.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5555651509,
+        "episode_return": 0.02884920634920629,
+        "prelearn_pct": 85.0,
+        "delayed_pct": 75.0,
+        "gain_pp": -10.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      }
+    ]
+  },
+  "dqn": {
+    "summary": {
+      "learners": 60,
+      "mean_prelearn_pct": 68.0,
+      "mean_delayed_pct": 70.0,
+      "mean_gain_pp": 2.0,
+      "gain_sd_pp": 13.699148392023012,
+      "mean_q_learning_delayed_pct": 69.16666666666667,
+      "mean_practice_steps": 24
+    },
+    "learners": [
+      {
+        "learner_seed": 7065588077,
+        "episode_return": 0.041720779220779214,
+        "prelearn_pct": 80.0,
+        "delayed_pct": 80.0,
+        "gain_pp": 0.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7158098856,
+        "episode_return": 0.022337662337662323,
+        "prelearn_pct": 75.0,
+        "delayed_pct": 75.0,
+        "gain_pp": 0.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5298807031,
+        "episode_return": 0.045357142857142874,
+        "prelearn_pct": 80.0,
+        "delayed_pct": 80.0,
+        "gain_pp": 0.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 4412512498,
+        "episode_return": 0.06818181818181823,
+        "prelearn_pct": 45.0,
+        "delayed_pct": 50.0,
+        "gain_pp": 5.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5957049081,
+        "episode_return": 0.09162698412698411,
+        "prelearn_pct": 55.0,
+        "delayed_pct": 55.0,
+        "gain_pp": 0.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7600639469,
+        "episode_return": 0.04415584415584417,
+        "prelearn_pct": 65.0,
+        "delayed_pct": 70.0,
+        "gain_pp": 5.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7139378233,
+        "episode_return": 0.01477272727272727,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 65.0,
+        "gain_pp": 5.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5140450862,
+        "episode_return": 0.01103896103896107,
+        "prelearn_pct": 80.0,
+        "delayed_pct": 55.0,
+        "gain_pp": -25.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 6490385922,
+        "episode_return": 0.07110389610389611,
+        "prelearn_pct": 50.0,
+        "delayed_pct": 95.0,
+        "gain_pp": 45.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7051996137,
+        "episode_return": 0.0040584415584414835,
+        "prelearn_pct": 55.0,
+        "delayed_pct": 65.0,
+        "gain_pp": 10.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 4780057336,
+        "episode_return": 0.026948051948051943,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 55.0,
+        "gain_pp": -5.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 6717668077,
+        "episode_return": 0.04334415584415585,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 55.0,
+        "gain_pp": -5.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 6231677656,
+        "episode_return": 0.030032467532467577,
+        "prelearn_pct": 70.0,
+        "delayed_pct": 65.0,
+        "gain_pp": -5.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7077869104,
+        "episode_return": 0.0368506493506493,
+        "prelearn_pct": 80.0,
+        "delayed_pct": 85.0,
+        "gain_pp": 5.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 4350489209,
+        "episode_return": 0.05146103896103893,
+        "prelearn_pct": 55.0,
+        "delayed_pct": 60.0,
+        "gain_pp": 5.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7806298169,
+        "episode_return": 0.033603896103896025,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 65.0,
+        "gain_pp": 5.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 6860870171,
+        "episode_return": -0.019967532467532467,
+        "prelearn_pct": 75.0,
+        "delayed_pct": 60.0,
+        "gain_pp": -15.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 6344794246,
+        "episode_return": 0.059253246753246724,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 75.0,
+        "gain_pp": 15.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5278141382,
+        "episode_return": 0.007698412698412649,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 80.0,
+        "gain_pp": 20.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 8270945671,
+        "episode_return": 0.01756493506493506,
+        "prelearn_pct": 70.0,
+        "delayed_pct": 75.0,
+        "gain_pp": 5.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 8455347598,
+        "episode_return": -0.020689033189033146,
+        "prelearn_pct": 70.0,
+        "delayed_pct": 65.0,
+        "gain_pp": -5.0,
+        "q_learning_delayed_pct": 0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5438150020,
+        "episode_return": 0.03207792207792204,
+        "prelearn_pct": 70.0,
+        "delayed_pct": 70.0,
+        "gain_pp": 0.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 4924855990,
+        "episode_return": 0.0673701298701298,
+        "prelearn_pct": 55.0,
+        "delayed_pct": 55.0,
+        "gain_pp": 0.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7611525845,
+        "episode_return": 0.03889610389610387,
+        "prelearn_pct": 75.0,
+        "delayed_pct": 70.0,
+        "gain_pp": -5.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 8145451714,
+        "episode_return": 0.05892857142857144,
+        "prelearn_pct": 75.0,
+        "delayed_pct": 70.0,
+        "gain_pp": -5.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5465413427,
+        "episode_return": 0.07217532467532461,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 70.0,
+        "gain_pp": 10.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 6564997972,
+        "episode_return": 0.027857142857142803,
+        "prelearn_pct": 50.0,
+        "delayed_pct": 70.0,
+        "gain_pp": 20.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 6216969801,
+        "episode_return": 0.02487012987012982,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 80.0,
+        "gain_pp": 20.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7749903887,
+        "episode_return": 0.06836219336219329,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 70.0,
+        "gain_pp": 10.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 6155586603,
+        "episode_return": 0.07743506493506502,
+        "prelearn_pct": 65.0,
+        "delayed_pct": 90.0,
+        "gain_pp": 25.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7585734787,
+        "episode_return": 0.012500000000000067,
+        "prelearn_pct": 65.0,
+        "delayed_pct": 70.0,
+        "gain_pp": 5.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7748640007,
+        "episode_return": 0.02662337662337655,
+        "prelearn_pct": 85.0,
+        "delayed_pct": 60.0,
+        "gain_pp": -25.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5264280791,
+        "episode_return": -0.0319805194805195,
+        "prelearn_pct": 85.0,
+        "delayed_pct": 80.0,
+        "gain_pp": -5.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5918429408,
+        "episode_return": 0.05568181818181822,
+        "prelearn_pct": 40.0,
+        "delayed_pct": 75.0,
+        "gain_pp": 35.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 6413954147,
+        "episode_return": 0.07915584415584409,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 75.0,
+        "gain_pp": 15.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7630137021,
+        "episode_return": 0.04042207792207786,
+        "prelearn_pct": 80.0,
+        "delayed_pct": 75.0,
+        "gain_pp": -5.0,
+        "q_learning_delayed_pct": 0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7630770629,
+        "episode_return": 0.05779220779220773,
+        "prelearn_pct": 80.0,
+        "delayed_pct": 85.0,
+        "gain_pp": 5.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 4350569003,
+        "episode_return": 0.01103896103896107,
+        "prelearn_pct": 65.0,
+        "delayed_pct": 70.0,
+        "gain_pp": 5.0,
+        "q_learning_delayed_pct": 0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 6795555923,
+        "episode_return": 0.004805194805194812,
+        "prelearn_pct": 75.0,
+        "delayed_pct": 60.0,
+        "gain_pp": -15.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 4439144381,
+        "episode_return": 0.01672077922077919,
+        "prelearn_pct": 80.0,
+        "delayed_pct": 60.0,
+        "gain_pp": -20.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 4857824542,
+        "episode_return": -0.03874458874458875,
+        "prelearn_pct": 80.0,
+        "delayed_pct": 80.0,
+        "gain_pp": 0.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5511436474,
+        "episode_return": 0.059350649350649376,
+        "prelearn_pct": 75.0,
+        "delayed_pct": 75.0,
+        "gain_pp": 0.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 4793993323,
+        "episode_return": -0.013149350649350633,
+        "prelearn_pct": 90.0,
+        "delayed_pct": 75.0,
+        "gain_pp": -15.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5362860242,
+        "episode_return": 0.043398268398268436,
+        "prelearn_pct": 70.0,
+        "delayed_pct": 75.0,
+        "gain_pp": 5.0,
+        "q_learning_delayed_pct": 0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7740405104,
+        "episode_return": -0.0267857142857143,
+        "prelearn_pct": 70.0,
+        "delayed_pct": 65.0,
+        "gain_pp": -5.0,
+        "q_learning_delayed_pct": 0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 4676843880,
+        "episode_return": 0.07318181818181813,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 70.0,
+        "gain_pp": 10.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 8468589357,
+        "episode_return": 0.05519480519480513,
+        "prelearn_pct": 75.0,
+        "delayed_pct": 85.0,
+        "gain_pp": 10.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5251389257,
+        "episode_return": 0.07808441558441559,
+        "prelearn_pct": 65.0,
+        "delayed_pct": 80.0,
+        "gain_pp": 15.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 4428747389,
+        "episode_return": 0.04691558441558441,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 50.0,
+        "gain_pp": -10.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5772597130,
+        "episode_return": -0.015259740259740306,
+        "prelearn_pct": 75.0,
+        "delayed_pct": 50.0,
+        "gain_pp": -25.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7499683183,
+        "episode_return": 0.03889610389610387,
+        "prelearn_pct": 75.0,
+        "delayed_pct": 85.0,
+        "gain_pp": 10.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5899774019,
+        "episode_return": 0.09642857142857142,
+        "prelearn_pct": 65.0,
+        "delayed_pct": 80.0,
+        "gain_pp": 15.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7405596264,
+        "episode_return": 0.02857142857142858,
+        "prelearn_pct": 65.0,
+        "delayed_pct": 50.0,
+        "gain_pp": -15.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 4971913695,
+        "episode_return": -0.004383116883116878,
+        "prelearn_pct": 70.0,
+        "delayed_pct": 75.0,
+        "gain_pp": 5.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 7523130628,
+        "episode_return": 0.05211038961038961,
+        "prelearn_pct": 55.0,
+        "delayed_pct": 70.0,
+        "gain_pp": 15.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 6486688458,
+        "episode_return": -0.016883116883116833,
+        "prelearn_pct": 90.0,
+        "delayed_pct": 75.0,
+        "gain_pp": -15.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 6150828849,
+        "episode_return": 0.0512987012987014,
+        "prelearn_pct": 65.0,
+        "delayed_pct": 80.0,
+        "gain_pp": 15.0,
+        "q_learning_delayed_pct": 100,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 8329290823,
+        "episode_return": 0.02288961038961035,
+        "prelearn_pct": 80.0,
+        "delayed_pct": 65.0,
+        "gain_pp": -15.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 4795073871,
+        "episode_return": 0.06331168831168821,
+        "prelearn_pct": 60.0,
+        "delayed_pct": 60.0,
+        "gain_pp": 0.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      },
+      {
+        "learner_seed": 5555651509,
+        "episode_return": -0.00048701298701303575,
+        "prelearn_pct": 85.0,
+        "delayed_pct": 70.0,
+        "gain_pp": -15.0,
+        "q_learning_delayed_pct": 50.0,
+        "practice_steps": 24
+      }
+    ]
+  },
+  "dqn_minus_uniform_gain_pp": 0.16666666666666666,
+  "paired_gain_bootstrap_95pct_interval_pp": [
+    -1.0,
+    1.5
+  ]
+}

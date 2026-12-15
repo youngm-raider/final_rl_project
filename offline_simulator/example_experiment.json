@@ -1,0 +1,20 @@
+{
+  "algorithm": "ppo",
+  "reward_mode": "compare-both",
+  "concept_ids": [2, 9, 11],
+  "episodes": 100,
+  "practice_steps": 12,
+  "delay_hours": 24,
+  "seed": 42,
+  "eval_seed": 42,
+  "dataset_seed": 42,
+  "eval_learners": 60,
+  "dkt_seed_count": 2,
+  "dqn_seed_count": 3,
+  "dkt_training_learners": 100,
+  "dkt_validation_learners": 40,
+  "include_difficulty": true,
+  "dkt_epochs": 8,
+  "dkt_early_stopping": true,
+  "dkt_early_stopping_patience": 5
+}

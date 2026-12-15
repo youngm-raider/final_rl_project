@@ -26,9 +26,31 @@ services:
       context: ../services/tutor
     environment:
       QUESTION_SERVICE_URL: http://question:9700
+      LIVE_QUESTION_SERVICE_URL: http://live-question:9730
     ports:
       - "127.0.0.1:9710:9710"
     depends_on:
       - question
+      - live-question
     networks:
       - knowledge-tracer-network
+
+  live-question:
+    build:
+      context: ../services/question
+    command: ["uvicorn", "services.question.question:live_app", "--host", "0.0.0.0", "--port", "9730"]
+    environment:
+      DATABASE_URL: ${QUESTION_DATABASE_URL:?Set QUESTION_DATABASE_URL in .env}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-6.1-terra}
+      LIVE_QUESTION_DATA_DIR: /data
+    volumes:
+      - live-question-data:/data
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    networks:
+      - knowledge-tracer-network
+
+volumes:
+  live-question-data:

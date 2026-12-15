@@ -1,7 +1,23 @@
 import os
+from contextlib import contextmanager
+from fcntl import LOCK_EX, flock
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
 from dotenv import load_dotenv
 import psycopg
 from psycopg.rows import dict_row
+from pydantic import BaseModel
+
+from services.question.question_model import (
+    GeneratedLiveQuestion,
+    LiveAttempt,
+    LiveAttemptFile,
+    LiveQuestionFile,
+    LiveQuestionRequest,
+    StoredLiveQuestion,
+    question_text_key,
+)
 
 load_dotenv()
 
@@ -72,6 +88,14 @@ def get_learner_concept_metrics(learner_id: int, curriculum_id: int, concept_id:
                 SELECT session_id, curriculum_id
                 FROM learning_sessions
                 WHERE learner_id = %(learner_id)s AND curriculum_id = %(curriculum_id)s
+            ), recent_estimates AS (
+                SELECT item.estimated_mastery, item.estimated_retention, snapshot.estimated_at, snapshot.snapshot_id
+                FROM learner_sessions
+                JOIN state_snapshots AS snapshot USING (session_id, curriculum_id)
+                JOIN state_snapshot_items AS item USING (snapshot_id, curriculum_id)
+                WHERE item.concept_id = %(concept_id)s
+                ORDER BY snapshot.estimated_at DESC, snapshot.snapshot_id DESC
+                LIMIT 6
             )
             SELECT (
                 SELECT count(*)
@@ -82,18 +106,13 @@ def get_learner_concept_metrics(learner_id: int, curriculum_id: int, concept_id:
                 WHERE questions.concept_id = %(concept_id)s AND attempts.outcome = 'answered'
             ) AS recorded_responses,
             ARRAY(
-                SELECT estimated_mastery
-                FROM (
-                    SELECT item.estimated_mastery, snapshot.estimated_at, snapshot.snapshot_id
-                    FROM learner_sessions
-                    JOIN state_snapshots AS snapshot USING (session_id, curriculum_id)
-                    JOIN state_snapshot_items AS item USING (snapshot_id, curriculum_id)
-                    WHERE item.concept_id = %(concept_id)s
-                    ORDER BY snapshot.estimated_at DESC, snapshot.snapshot_id DESC
-                    LIMIT 6
-                ) AS latest
+                SELECT estimated_mastery FROM recent_estimates
                 ORDER BY estimated_at, snapshot_id
-            ) AS mastery_estimates
+            ) AS mastery_estimates,
+            (SELECT estimated_retention FROM recent_estimates
+                ORDER BY estimated_at DESC, snapshot_id DESC LIMIT 1) AS latest_estimated_retention,
+            (SELECT estimated_at FROM recent_estimates
+                ORDER BY estimated_at DESC, snapshot_id DESC LIMIT 1) AS latest_estimated_at
             FROM learners
             WHERE learner_id = %(learner_id)s
         """, params)
@@ -167,3 +186,99 @@ def get_curriculum_concepts(curriculum_id: int):
                 ORDER BY c.concept_id
             """, (curriculum_id,))
             return cur.fetchall()
+
+
+def get_live_question_context(curriculum_id: int, concept_id: int):
+    with psycopg.connect(DATABASE_URL, connect_timeout=5, row_factory=dict_row) as conn:
+        concept = conn.execute('''
+            SELECT name, description FROM concepts WHERE curriculum_id = %s AND concept_id = %s
+        ''', (curriculum_id, concept_id)).fetchone()
+        if concept is None:
+            return None
+        questions = conn.execute('''
+            SELECT prompt_text FROM questions WHERE curriculum_id = %s AND concept_id = %s
+            ORDER BY question_id
+        ''', (curriculum_id, concept_id)).fetchall()
+        return concept, [question['prompt_text'] for question in questions]
+
+
+class LiveAttemptConflict(Exception):
+    pass
+
+
+def live_data_directory() -> Path:
+    return Path(os.getenv('LIVE_QUESTION_DATA_DIR', '/data'))
+
+
+@contextmanager
+def locked_live_data():
+    directory = live_data_directory()
+    directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+    descriptor = os.open(directory, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        flock(descriptor, LOCK_EX)
+        yield directory
+    finally:
+        os.close(descriptor)
+
+
+def read_live_records[Record: BaseModel](path: Path, model: type[Record], collection: str) -> Record:
+    try:
+        return model.model_validate_json(path.read_bytes())
+    except FileNotFoundError:
+        return model.model_validate({collection: []})
+
+
+def write_live_records(path: Path, records: BaseModel):
+    with NamedTemporaryFile(mode='w', encoding='utf-8', dir=path.parent, delete=False) as pending:
+        temporary = Path(pending.name)
+        try:
+            pending.write(records.model_dump_json(indent=2) + '\n')
+            pending.flush()
+            os.fsync(pending.fileno())
+            os.replace(temporary, path)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
+def live_question_history(concept_id: int) -> list[str]:
+    bank = read_live_records(live_data_directory() / 'questions.json', LiveQuestionFile, 'questions')
+    return [question.question_title for question in bank.questions if question.concept_id == concept_id]
+
+
+def save_live_question(request: LiveQuestionRequest, generated: GeneratedLiveQuestion) -> StoredLiveQuestion | None:
+    with locked_live_data() as directory:
+        path = directory / 'questions.json'
+        bank = read_live_records(path, LiveQuestionFile, 'questions')
+        key = question_text_key(generated.question_title)
+        if any(question_text_key(question.question_title) == key for question in bank.questions):
+            return None
+        question = StoredLiveQuestion(
+            question_id=max((item.question_id for item in bank.questions), default=0) + 1,
+            concept_id=request.concept_id,
+            difficulty=request.difficulty,
+            **generated.model_dump(),
+        )
+        bank.questions.append(question)
+        write_live_records(path, bank)
+        return question
+
+
+def save_live_attempt(attempt: LiveAttempt) -> bool:
+    with locked_live_data() as directory:
+        bank = read_live_records(directory / 'questions.json', LiveQuestionFile, 'questions')
+        question = next((item for item in bank.questions if item.question_id == attempt.question_id), None)
+        if question is None:
+            raise KeyError(attempt.question_id)
+
+        path = directory / 'attempts.json'
+        records = read_live_records(path, LiveAttemptFile, 'attempts')
+        previous = next((item for item in records.attempts if (
+            item.learner_id == attempt.learner_id and item.question_id == attempt.question_id
+        )), None)
+        if previous is None:
+            records.attempts.append(attempt)
+            write_live_records(path, records)
+        elif previous.learner_selected_index != attempt.learner_selected_index:
+            raise LiveAttemptConflict
+        return attempt.learner_selected_index == question.question_correct_index

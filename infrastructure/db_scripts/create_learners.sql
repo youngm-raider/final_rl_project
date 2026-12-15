@@ -72,4 +72,10 @@ CREATE INDEX IF NOT EXISTS idx_learning_sessions_curriculum
 CREATE INDEX IF NOT EXISTS idx_session_goals_concept
     ON session_goals (curriculum_id, concept_id);
 
+CREATE TABLE IF NOT EXISTS learner_simulation_results (
+    learner_id BIGINT PRIMARY KEY REFERENCES learners (learner_id) ON DELETE CASCADE,
+    completed_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    report JSONB NOT NULL CHECK (jsonb_typeof(report) = 'object')
+);
+
 COMMIT;

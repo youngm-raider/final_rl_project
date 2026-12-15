@@ -2,7 +2,7 @@ BEGIN;
 
 CREATE TEMP TABLE q_learning_seed (
     concept_id INTEGER,
-    slot INTEGER CHECK (slot BETWEEN 1 AND 15),
+    slot INTEGER CHECK (slot BETWEEN 1 AND 17),
     prompt TEXT NOT NULL,
     answer TEXT NOT NULL,
     distractor_1 TEXT NOT NULL,
@@ -185,6 +185,223 @@ INSERT INTO q_learning_seed VALUES
 (11, 14, 'Q starts at 0. Two visits to the same state-action pair use fixed targets 6 and 2, in that order, with alpha = 0.5. What is Q after the second update?', '2.5', '2', '3', '4'),
 (11, 15, 'Current Q is 3, reward is 2, gamma and alpha are both 0.5, and the next action values are 1 and 6. The behavior policy selects the action valued at 1. What is the updated Q under Q-learning?', '4', '2.75', '5', '3');
 
+INSERT INTO q_learning_seed VALUES
+-- 7. Dynamic programming
+(7, 1, 'What information does standard dynamic programming use to compute expected backups in an MDP?', 'The transition and reward model', 'Only a list of sampled actions', 'Only the initial state value', 'The final episode score alone'),
+(7, 2, 'Which step estimates the value of a fixed policy?', 'Policy evaluation', 'Policy improvement', 'Reward shaping', 'Action sampling'),
+(7, 3, 'What does greedy policy improvement select in a state?', 'An action with the highest expected return under the current value estimate', 'The most recently sampled action', 'The action with the smallest reward', 'An action with the smallest transition probability'),
+(7, 4, 'Which dynamic programming method repeatedly applies the Bellman optimality backup to state values?', 'Value iteration', 'Policy evaluation for a fixed policy', 'Monte Carlo prediction', 'SARSA'),
+(7, 5, 'What must a planner know to average the successor values exactly?', 'The probabilities of the possible transitions', 'The number of past training epochs', 'Only the best previous action', 'The final estimated value of the starting state'),
+(7, 6, 'A fixed policy always takes an action that earns 2 and reaches a state worth 6. At gamma = 0.5, what is the backup?', '5', '3', '6', '8'),
+(7, 7, 'An action leads to a state worth 8 with probability 0.25 and a state worth 4 otherwise. What is the expected successor value?', '5', '6', '7', '12'),
+(7, 8, 'Two actions have expected returns 2 and 4 under the current value estimate. Which should greedy improvement choose?', 'The action worth 4', 'The action worth 2', 'Both actions with equal probability', 'Whichever action was previously selected'),
+(7, 9, 'Under a fixed policy, actions with expected returns 0 and 6 are chosen with probabilities 0.75 and 0.25. What is their policy-weighted backup?', '1.5', '3', '4.5', '6'),
+(7, 10, 'At gamma = 0.5, action A earns 4 then reaches a terminal state. Action B earns 1 then reaches a state worth 8. What is the optimality backup?', '5', '4', '8', '9'),
+(7, 11, 'In a one-state MDP, the only action gives reward 3 then loops. What is its infinite discounted value at gamma = 0.5?', '6', '3', '4.5', '9'),
+(7, 12, 'Values start at V(A) = V(B) = 0. A moves to B for reward 1, and B terminates for reward 4. After two synchronous sweeps with gamma = 0.5, what is V(A)?', '3', '1', '4', '5'),
+(7, 13, 'Action A gives 2 and reaches values 2 and 6 with equal probability. Action B terminates for 3. At gamma = 0.5, which action improves the policy?', 'Action A, with backup 4', 'Action B, with backup 4', 'Action B, because the terminal backup is 5', 'Either action, because both backups equal 3'),
+(7, 14, 'In discounted policy iteration, the fully evaluated policy is greedy with respect to its own value at every state. What does this imply?', 'Its value satisfies the Bellman optimality equation', 'Its value is zero everywhere', 'Each state has exactly one action', 'The transition model must be deterministic'),
+(7, 15, 'One state offers a terminal reward of 5 or a self-loop reward of 2. With gamma = 0.5, what is the optimal value?', '5', '4', '7', '10'),
+
+-- 10. SARSA
+(10, 1, 'Which successor action does SARSA use in its TD target?', 'The action sampled by the behavior policy', 'The largest-valued action in all states', 'The most frequently used action in the episode', 'The least-valued available action'),
+(10, 2, 'What makes ordinary SARSA an on-policy method?', 'Its updates evaluate the policy generating its actions', 'It always chooses greedy actions', 'It uses only terminal rewards', 'It stores a full transition model'),
+(10, 3, 'Which entry does a SARSA transition from S using A update?', 'Q(S,A)', 'Q(S_next,A_next)', 'Every action value at S', 'The average value over all states'),
+(10, 4, 'What successor contribution appears in a SARSA target after a true terminal transition?', 'Zero', 'The first action value after reset', 'The maximum Q-value in the table', 'The previous TD error'),
+(10, 5, 'An exploratory policy chooses left as its next action. Which action should ordinary SARSA use to bootstrap?', 'Left', 'Always the greedy action', 'The action that produced the current reward', 'The terminal action from the last episode'),
+(10, 6, 'Reward is 2, gamma is 0.5, and the sampled successor action is worth 4. What is the SARSA target?', '4', '2', '5', '6'),
+(10, 7, 'Q(S,A) = 3 and its SARSA target is 7. With alpha = 0.25, what is its new value?', '4', '3.25', '5', '6'),
+(10, 8, 'The sampled successor action has value 1 and the greedy action has value 5. With reward 0 and gamma = 0.5, what is the SARSA target?', '0.5', '1.5', '2.5', '5'),
+(10, 9, 'A terminal action yields reward -4. Its current estimate is -1. What is its SARSA TD error?', '-3', '-5', '3', '4'),
+(10, 10, 'Reward is -1 and gamma is 0.5. The behavior policy picks a successor action valued at 8. What target does SARSA use?', '3', '4', '7', '8'),
+(10, 11, 'Q starts at 2. Two visits use SARSA targets 6 and 3 in that order with alpha = 0.5. What is the result?', '3.5', '3', '4', '4.5'),
+(10, 12, 'When do SARSA and Q-learning produce the same target for the same nonterminal transition?', 'When the sampled successor action has a maximum successor value', 'Whenever the policy has a positive exploration rate', 'Whenever the reward is negative', 'Whenever the current estimate is zero'),
+(10, 13, 'What does Expected SARSA use in place of the value of a single sampled successor action?', 'The action-probability-weighted successor value', 'The sum of the undiscounted past rewards', 'The minimum successor action value', 'The variance of all successor rewards'),
+(10, 14, 'Q is 8, reward is 1, gamma is 0.5, alpha is 0.5, and the sampled successor action is worth 2. What is the new Q?', '5', '4', '6', '9'),
+(10, 15, 'A transition gives reward 2. At gamma = 0.9, the sampled successor action is worth 3 and the greedy one is worth 5. How much lower is the SARSA target than the Q-learning target?', '1.8', '0.9', '2', '4.7'),
+
+-- 12. Value-function approximation
+(12, 1, 'Why use a value-function approximator when observations form a continuous space?', 'It estimates values from features with shared parameters', 'It stores a separate entry for every possible observation', 'It removes the need for a reward signal', 'It turns every reward into a transition probability'),
+(12, 2, 'In a linear value approximator, what combines with the feature vector to produce a scalar value?', 'A weight vector', 'The episode number', 'A transition matrix', 'An action histogram'),
+(12, 3, 'What is generalization in a value approximator?', 'An update can change predictions for other states with shared features', 'Every state must be visited exactly once', 'Every update changes only the terminal state', 'All states necessarily receive the same prediction'),
+(12, 4, 'What does a zero feature contribute to a linear value prediction?', 'Zero', 'The full weight', 'The discount factor', 'The average of all features'),
+(12, 5, 'Which input identifies a state to a linear value predictor?', 'Its feature vector', 'Its held-out accuracy', 'Its most recent optimizer update', 'Its episode reward by itself'),
+(12, 6, 'Weights are [2, 3] and features are [1, 2]. What value does their dot product predict?', '8', '5', '7', '12'),
+(12, 7, 'The linear update is alpha times TD error times the feature vector. What happens to a weight whose feature is zero?', 'It stays the same', 'It becomes zero', 'It increases by alpha', 'It is replaced by the TD target'),
+(12, 8, 'A model predicts 3 and the target is 8. What is target minus prediction?', '5', '-5', '8', '11'),
+(12, 9, 'A one-hot vector has its only 1 at index 2. Which value does a linear predictor return?', 'The weight at index 2', 'The sum of the weights', 'The square of the second feature', 'The largest weight'),
+(12, 10, 'Weights are [-1, 4] and features are [2, 1]. What is the predicted value?', '2', '3', '4', '6'),
+(12, 11, 'A linear TD update has weights [1, 2], features [2, 0], alpha = 0.1, and TD error 3. What are the new weights?', '[1.6, 2]', '[1.3, 2.3]', '[0.4, 2]', '[1.6, 2.6]'),
+(12, 12, 'Why are one-hot state features with a linear predictor equivalent to a value table?', 'Each state selects its own weight without sharing it with other states', 'They create a transition model automatically', 'They force every state to have the same value', 'They predict the policy instead of the value'),
+(12, 13, 'Two states have identical features but different true values. What can a deterministic approximator using only those features do?', 'Predict the same value for both states', 'Always predict both true values exactly', 'Assign a separate prediction by changing the discount factor', 'Separate them using a larger learning rate alone'),
+(12, 14, 'What is held fixed when a semi-gradient TD update differentiates the prediction error?', 'The bootstrapped TD target', 'The current prediction', 'The parameter vector being updated', 'The discounted reward observation time'),
+(12, 15, 'For weights [2, 1], features [1, 2], target 7, and alpha = 0.5, apply the linear update alpha times (target minus prediction) times features. What are the new weights?', '[3.5, 4]', '[2.5, 2]', '[3, 3]', '[0.5, -2]'),
+
+-- 13. Deep Q-networks
+(13, 1, 'What does the output layer of a standard discrete-action DQN estimate for a given state?', 'One action value per action', 'A transition matrix', 'One reward per training epoch', 'A sorted list of replay indices'),
+(13, 2, 'What is stored in an experience replay buffer?', 'Past transitions', 'Only the network weights', 'Only the current action', 'The true values of all states'),
+(13, 3, 'Why is a target network used in DQN?', 'To make bootstrapped training targets change less quickly', 'To generate the environment reward', 'To remove action values from training', 'To store every replay transition'),
+(13, 4, 'Which DQN network is updated by the optimizer at each training step?', 'The online network', 'Only the target network', 'Both networks with the same gradient', 'The environment transition model'),
+(13, 5, 'What operation selects the greedy action for a state from discrete DQN outputs?', 'Argmax of the legal action values', 'Argmin of all action probabilities', 'Averaging the values of every action', 'Selecting the next replay index'),
+(13, 6, 'At reward 2 and gamma = 0.5, the maximum target-network successor value is 8. What is the vanilla DQN target?', '6', '4', '8', '10'),
+(13, 7, 'The online network outputs [1, 4, 2], and the transition recorded action 0. Which prediction is compared with its target?', '1', '2', '4', '7'),
+(13, 8, 'Why sample randomly from a replay buffer?', 'To reduce correlation between consecutive training samples', 'To ensure only the latest transition is used', 'To remove historical states from training', 'To make target updates happen after every sample'),
+(13, 9, 'A true terminal transition ends with reward -2. What target should the DQN use for that transition?', '-2', '0', 'The next reset state value', 'The highest action value from the final observation'),
+(13, 10, 'A batch has 32 states and the action space has 6 discrete actions. What are the dimensions of the online Q-values?', '32 by 6', '6 by 6', '32 by 1 by 32', '6 by 64 by 32'),
+(13, 11, 'The online successor values are [5, 2] and the target successor values are [1, 6]. What value does Double DQN bootstrap from?', '1', '2', '5', '6'),
+(13, 12, 'A target network uses a soft update target = 0.9 times target plus 0.1 times online. If a target weight is 2 and the online weight is 10, what is the new target weight?', '2.8', '8.2', '6', '10'),
+(13, 13, 'How can frequently copying the online network to the target network affect learning?', 'It can make bootstrapped targets move more quickly', 'It makes replay samples independent of all past policies', 'It eliminates the need for a discount factor', 'It sets all terminal rewards to zero'),
+(13, 14, 'Reward is 1, gamma is 0.5, and target-network successor values are [4, 8, 2]. The middle action is illegal. What is the masked vanilla DQN target?', '3', '2', '4', '5'),
+(13, 15, 'The online network prefers successor action B. Target-network values for A and B are 10 and 4. With reward 2 and gamma = 0.5, what is the Double DQN target?', '4', '5', '7', '10'),
+
+-- 14. Policy gradients
+(14, 1, 'What parameters does a policy-gradient method update directly?', 'The parameters of the action-selection policy', 'Only the transition probabilities', 'Only the reward signal', 'Only the environment start state'),
+(14, 2, 'What objective does REINFORCE seek to improve?', 'Expected return under the policy', 'The number of actions in each state', 'The absolute value of all rewards', 'The size of the replay buffer'),
+(14, 3, 'What term connects a sampled action to the gradient in REINFORCE?', 'The gradient of its log probability', 'The maximum successor action value', 'The gradient of the observed reward with respect to time', 'The maximum transition probability'),
+(14, 4, 'What weights the sampled action log-probability gradient in basic REINFORCE?', 'The sampled return', 'The action index', 'The episode length alone', 'The number of policy parameters'),
+(14, 5, 'Which operation directly improves an expected-return objective using an estimated gradient?', 'Gradient ascent on expected return', 'Gradient ascent on the negative expected return', 'Randomly resetting every policy parameter', 'Replacing the policy with a transition table'),
+(14, 6, 'Two sampled returns are 2 and 6. What is their mean?', '4', '2', '6', '8'),
+(14, 7, 'If a sampled return is 5 and a state-dependent baseline is 3, what weight multiplies its log-probability gradient?', '2', '3', '5', '8'),
+(14, 8, 'Why is a baseline often subtracted from returns in policy-gradient estimation?', 'To reduce gradient variance', 'To make the policy deterministic', 'To increase the number of actions', 'To change each environment reward'),
+(14, 9, 'Rewards are 3 now and 4 on the next step. What is the return from now at gamma = 0.5?', '5', '3.5', '4', '7'),
+(14, 10, 'A sampled action earns a return of 1 and the baseline is 4. What is the baseline-adjusted weight?', '-3', '-4', '3', '5'),
+(14, 11, 'A scalar policy parameter equals 2 and its estimated ascent gradient is -3. With step size 0.1, what is the new parameter?', '1.7', '2.3', '0.3', '-1.7'),
+(14, 12, 'Why can a state-only baseline be subtracted without changing the expected policy gradient?', 'The probability-weighted sum of the action log-probability gradients is zero', 'The baseline is equal to each sampled action reward', 'The actions all have equal probability', 'The policy gradient is zero for every sampled action'),
+(14, 13, 'For gamma = 0.5 and rewards [1, 2, 4], what is the reward-to-go starting at the second reward?', '4', '2', '5', '6'),
+(14, 14, 'Two samples have scalar log-probability gradients 0.5 and -0.25 and advantages 4 and 2. What is the mean of their gradient contributions?', '0.75', '1.5', '2.5', '-0.75'),
+(14, 15, 'The optimizer minimizes a loss. Which loss encourages an action with a positive fixed advantage A?', 'Negative A times log probability of the action', 'A times log probability of the action', 'A times the action index', 'Negative A times the episode length');
+
+INSERT INTO q_learning_seed VALUES
+-- 15. Actor-critic
+(15, 1, 'Which part of an actor-critic agent chooses an action?', 'The actor', 'The critic', 'The reward function', 'The training splitter'),
+(15, 2, 'What does a state-value critic estimate?', 'Expected future return starting at a state under the policy', 'The transition probability of every action', 'The next action index', 'The number of parameters in the actor'),
+(15, 3, 'What does a positive advantage indicate?', 'The action is estimated to be better than the state baseline', 'The immediate reward must be positive', 'The episode has terminated', 'The critic is exactly correct'),
+(15, 4, 'Which component is directly updated with an action log-probability gradient?', 'The actor', 'The environment', 'A fixed replay buffer', 'The reward function'),
+(15, 5, 'Which component supplies a learned baseline to reduce the variance of policy updates?', 'The critic', 'The action sampler', 'The discount rate', 'The episode reset'),
+(15, 6, 'If Q(s,a) = 7 and V(s) = 4, what is A(s,a) = Q(s,a) - V(s)?', '3', '-3', '4', '11'),
+(15, 7, 'A critic predicts 5 for the current state and 4 for the successor. Reward is 2 and gamma is 0.5. What is the TD error?', '-1', '1', '4', '5'),
+(15, 8, 'A sampled action has a negative estimated advantage. What direction does the actor update favor for that action?', 'A decrease in its probability', 'An increase in its probability', 'An increase in the episode length', 'A reset of the critic weights'),
+(15, 9, 'The critic predicts 3 for a state with TD target 5. What is the critic squared error, without a factor of one-half?', '4', '2', '5', '8'),
+(15, 10, 'Reward is 1, the current critic value is 2, and the successor critic value is 6. What is the one-step advantage estimate at gamma = 0.5?', '2', '-2', '4', '5'),
+(15, 11, 'The current critic value is 6, and a true terminal transition gives reward 1. What TD error can be used as the actor advantage?', '-5', '-1', '1', '7'),
+(15, 12, 'How can a biased critic affect the actor?', 'Its advantage estimates can favor the wrong policy updates', 'It can change the action labels in the environment', 'It can add future rewards to the recorded history', 'It makes all action probabilities exactly equal'),
+(15, 13, 'The actor samples two actions with advantages 2 and 0. Which sample contributes a policy-gradient update when using only advantage-weighted log probability?', 'The sample with advantage 2', 'The sample with advantage 0', 'Both have the same contribution magnitude', 'Neither sample can produce an update'),
+(15, 14, 'With a fixed state value of 4, gamma = 0.5, two rewards of 1 and 2, and a bootstrap value of 8 after them, what is the two-step advantage estimate?', '0', '2', '4', '-2'),
+(15, 15, 'A sampled action has log probability -0.5 and advantage 3. What is its contribution to a negative advantage-weighted log-probability loss?', '1.5', '-1.5', '0.5', '3.5'),
+
+-- 16. Generalized advantage estimation
+(16, 1, 'Which quantities does GAE combine across time?', 'Temporal-difference errors', 'The largest Q-value from each replay buffer', 'Policy architecture sizes', 'Only the terminal rewards'),
+(16, 2, 'What does lambda control in GAE?', 'How strongly later TD errors contribute', 'How many actions the agent can take', 'Which concept the policy sees first', 'Which episode seed is sampled'),
+(16, 3, 'Which error contributes to GAE when lambda = 0?', 'Only the current-step TD error', 'Only the final TD error', 'The mean of all future TD errors', 'The previous episode TD error'),
+(16, 4, 'What factor multiplies the next-step GAE term in its standard recurrence?', 'Gamma times lambda', 'Gamma plus lambda', 'One minus gamma times the reward', 'The action probability ratio'),
+(16, 5, 'At the end of a true terminal trajectory, what future advantage term is used?', 'Zero', 'The first advantage of the reset episode', 'The maximum past advantage', 'The last action log probability'),
+(16, 6, 'At gamma = 0.9 and lambda = 0.5, what is the next-step GAE weight?', '0.45', '0.50', '0.90', '1.40'),
+(16, 7, 'The current TD error is 2, the next advantage is 4, and gamma times lambda is 0.5. What is the current advantage?', '4', '2', '3', '6'),
+(16, 8, 'All else equal, what happens to the weight on later TD errors when lambda increases?', 'It increases', 'It decreases', 'It becomes zero immediately', 'It stays fixed by the action probability'),
+(16, 9, 'At a true terminal step the reward is 3 and the critic predicts 1. What is the final TD error?', '2', '3', '4', '-2'),
+(16, 10, 'The current TD error is -1, the next advantage is 6, gamma is 0.5, and lambda is 0.5. What is the current advantage?', '0.5', '-0.5', '1.5', '2'),
+(16, 11, 'With gamma times lambda equal to 0.5, TD errors at the current and next two steps are 1, 2, and 4. What is the current GAE value?', '3', '2', '4', '7'),
+(16, 12, 'What is the usual trade-off when increasing lambda with an imperfect critic?', 'Longer-horizon estimates can reduce bootstrap bias while increasing variance', 'Bias and variance always both increase by lambda', 'Only the action count changes', 'The critic no longer needs value predictions'),
+(16, 13, 'A rollout ends at a collection cutoff in a nonterminal state. What value can be used for its final TD target?', 'The critic value of the final observation', 'A mandatory zero regardless of the environment', 'The first action probability of the episode', 'The last policy gradient norm'),
+(16, 14, 'With the same TD errors, what happens to GAE when gamma is zero?', 'Only the current TD error remains for any lambda', 'All TD errors are weighted equally', 'Only the terminal TD error remains', 'Every advantage becomes zero'),
+(16, 15, 'Two steps have TD errors -1 and 4. They are followed by a true terminal boundary. With gamma = 0.8 and lambda = 0.5, what is the first GAE value?', '0.6', '-0.6', '1.6', '3'),
+
+-- 17. Proximal policy optimization
+(17, 1, 'What does the PPO probability ratio compare for a sampled action?', 'Its probability under the new and old policies', 'Its reward and value estimate', 'Its probability and its action index', 'Its next-state and previous-state values'),
+(17, 2, 'What does the clipped PPO objective aim to discourage?', 'Large policy updates on sampled actions', 'Any change to the critic', 'Exploration in every state', 'Using held-out learners for evaluation'),
+(17, 3, 'Which policy supplied the action probabilities in the denominator of the PPO ratio?', 'The policy that collected the rollout', 'The next rollout policy', 'A uniform policy in every case', 'The value-function critic'),
+(17, 4, 'What does the advantage say about a sampled action relative to a state baseline?', 'Whether its return is estimated to be better or worse', 'Which replay index stores it', 'How many episodes the agent will run', 'Whether the environment state can be observed'),
+(17, 5, 'Why does PPO retain action log probabilities from data collection?', 'To compare updated action probabilities with the behavior policy', 'To reconstruct the transition matrix exactly', 'To choose the largest reward in the next episode', 'To make all action probabilities equal'),
+(17, 6, 'If the old action probability is 0.25 and the new one is 0.50, what is their new-to-old ratio?', '2', '0.5', '0.75', '1'),
+(17, 7, 'With a PPO clipping parameter of 0.2, what interval is used for the clipped ratio?', '[0.8, 1.2]', '[0.2, 0.8]', '[0.0, 1.0]', '[1.0, 1.2]'),
+(17, 8, 'What is the PPO ratio when the sampled action probability has not changed?', '1', '0', '0.5', 'The action probability itself'),
+(17, 9, 'If the new action probability is 0.1 and the rollout probability is 0.2, what is the PPO ratio?', '0.5', '0.1', '1', '2'),
+(17, 10, 'An action had rollout probability 0.4 and updated probability 0.48. What is the new-to-old ratio?', '1.2', '0.8', '0.92', '2'),
+(17, 11, 'With advantage 2, ratio 1.5, and clipping parameter 0.2, what is min(ratio times advantage, clipped ratio times advantage)?', '2.4', '1.6', '3', '3.6'),
+(17, 12, 'With advantage -2, ratio 0.5, and clipping parameter 0.2, what is the clipped surrogate contribution using the minimum?', '-1.6', '-1', '1', '1.6'),
+(17, 13, 'With a positive advantage, what happens to the clipped surrogate contribution as the ratio rises above the upper threshold?', 'It stops increasing from that sample', 'It grows at the same rate forever', 'It becomes zero immediately', 'It switches to using the reward without the advantage'),
+(17, 14, 'With advantage -1, ratio 1.5, and clipping parameter 0.2, what is the minimum of the two PPO terms?', '-1.5', '-1.2', '-0.8', '1.5'),
+(17, 15, 'Two samples have ratio and advantage pairs (1.5, 2) and (0.5, -2). With clipping parameter 0.2, what is the mean clipped surrogate contribution?', '0.4', '1', '-0.4', '2'),
+
+-- 18. Partial observability
+(18, 1, 'What does partial observability mean for a learner tutor?', 'The tutor has incomplete information about the learner state', 'The tutor sees exact mastery for every concept', 'Actions have no possible effect on learning', 'The tutor cannot receive any observations at all'),
+(18, 2, 'What can a belief state represent?', 'A probability distribution over possible hidden states', 'Only the final reward', 'The fixed order of available actions', 'The total number of concepts'),
+(18, 3, 'Which signal is observable when a learner answers a quiz question?', 'The chosen answer', 'The exact private mastery value', 'The future delayed assessment score', 'The full distribution of possible model parameters'),
+(18, 4, 'Why can a policy use interaction history under partial observability?', 'Earlier observations can help infer the current hidden state', 'History reveals all future rewards', 'History replaces the environment transitions', 'History makes the environment deterministic'),
+(18, 5, 'Two learners give the same latest answer but have different earlier histories. What can a history-aware tutor assign?', 'Different beliefs about their mastery', 'Only identical beliefs', 'Identical future answers with certainty', 'Identical mastery when both answers were correct'),
+(18, 6, 'A belief assigns probabilities 0.7 and 0.3 to two exhaustive learner states. What is the probability of the first state?', '0.7', '0.3', '0.5', '1'),
+(18, 7, 'The same observation can be emitted by two states. What kind of information could distinguish them?', 'A sequence of earlier observations and actions', 'The current observation repeated as a label', 'The number of model parameters alone', 'The name of the current action'),
+(18, 8, 'In a simulator, which quantity may be available to the environment while hidden from the tutoring policy?', 'The sampled true mastery', 'The observed answer outcome', 'The concept identifier of the question', 'The question the tutor selected'),
+(18, 9, 'What can a recurrent network retain across observations?', 'A hidden representation of the interaction history', 'The exact future observations', 'Only a fixed copy of the first question', 'The complete environment distribution regardless of data'),
+(18, 10, 'A possible mastery state has prior probability 0.2. An answer is equally likely under both possible states. What is its posterior probability?', '0.2', '0.5', '0.8', '1'),
+(18, 11, 'Prior mastery probability is 0.5. A correct answer has likelihood 0.8 when mastered and 0.2 otherwise. What is the posterior mastery probability after a correct answer?', '0.8', '0.5', '0.6', '0.9'),
+(18, 12, 'Two hidden states look identical now, but produce different next observations under the same action. How can the tutor use this?', 'Choose an informative action and update its belief from the result', 'Treat them as equally mastered forever', 'Ignore the observation generated by the action', 'Switch off its probabilistic state estimate'),
+(18, 13, 'A tutor uses actual simulator mastery at decision time, although a deployed tutor will only see answers. What changes?', 'The evaluated policy has information unavailable during deployment', 'The simulated learner receives fewer questions by definition', 'The policy objective automatically becomes supervised loss', 'The observations become independent of mastery'),
+(18, 14, 'Prior mastery is 0.25. Correct-answer likelihoods are 0.9 if mastered and 0.3 otherwise. What is the posterior after a correct answer?', '0.5', '0.25', '0.75', '0.9'),
+(18, 15, 'A learner has two independent correct answers with a fixed hidden mastery state. Prior mastery is 0.5, and correct-answer likelihoods are 0.75 versus 0.25. What is the posterior mastery probability?', '0.9', '0.75', '0.5625', '0.5'),
+
+-- 19. Adaptive tutoring evaluation
+(19, 1, 'What does delayed assessment accuracy measure?', 'Performance on assessment questions after a delay', 'How many practice questions the tutor selected', 'The expected runtime of training', 'The exploration rate at the start of training'),
+(19, 2, 'What does a uniform question-selection baseline do at a tutoring step?', 'Samples among the eligible actions with equal probability', 'Always picks the highest-valued action', 'Always chooses the easiest concept', 'Trains a new model after every assessment'),
+(19, 3, 'Why evaluate a tutor on learners held out from policy training?', 'To measure its performance on unseen learner profiles', 'To let it tune its policy on the test answers', 'To make every prelearn score identical', 'To increase the practice question budget'),
+(19, 4, 'What does a different policy training seed help measure?', 'Variation across independently trained policies', 'Only the difference in the assessment delay', 'The number of concepts in the question bank', 'The correct answer index for every question'),
+(19, 5, 'What should be matched to compare two tutors with the same evaluation budget?', 'The evaluation learner cohort, assessment setup, and practice budget', 'Only the label of the tutoring algorithm', 'The exact questions selected during practice', 'The count of optimizer parameters alone'),
+(19, 6, 'A learner scores 60 percent on prelearn and 68 percent after a delay. What is the gain?', '8 percentage points', '8 percent relative improvement', '60 percentage points', '128 percentage points'),
+(19, 7, 'A DQN tutor gains 6 percentage points and its matched uniform baseline gains 4. What is its advantage?', '2 percentage points', '4 percentage points', '6 percentage points', '10 percentage points'),
+(19, 8, 'What does adding held-out learners while keeping one trained policy fixed help estimate?', 'That policy performance across learner profiles', 'Variation across policy initializations', 'The size of a different policy network', 'The best possible value of the discount factor'),
+(19, 9, 'Why select a DKT checkpoint using validation histories?', 'To reserve the test histories for the final score', 'To optimize the checkpoint on test answers', 'To let the uniform baseline choose the training seed', 'To use only the best test learner as evidence'),
+(19, 10, 'A learner scores 75 percent at prelearn and 71 percent on the delayed assessment. What is its score gain?', '-4 percentage points', '4 percentage points', '-71 percentage points', '146 percentage points'),
+(19, 11, 'Two matched learners gain 8 and 4 points under DQN, and 5 and 3 under uniform. What is the mean paired advantage?', '2 percentage points', '1 percentage point', '3 percentage points', '6 percentage points'),
+(19, 12, 'What should be resampled for an interval that describes training-seed variability with a fixed evaluation cohort?', 'The per-training-seed paired differences', 'Only questions from one learner', 'Every simulator step as an independent policy', 'The list of prerequisite concept IDs'),
+(19, 13, 'One tutor is trained once and tested on 500 held-out learners. What evidence is missing for comparing its training stability?', 'Results from independently trained policies', 'The number of learners in the cohort', 'The count of available action pairs', 'The delayed assessment scores for that policy'),
+(19, 14, 'Three paired advantages across seeds are -1, 2, and 5 points. What is their mean?', '2 percentage points', '1 percentage point', '3 percentage points', '6 percentage points'),
+(19, 15, 'A DKT model has lower test log loss, while its tutor has the same delayed assessment gain as the baseline. What did this comparison show?', 'Better next-answer predictions and a tied tutoring gain', 'Better tutoring gain and identical prediction accuracy', 'A guaranteed improvement on real learners', 'A change in the number of practice questions');
+
+-- Separate easy (16) and medium (17) assessment items for terminal-reward training.
+INSERT INTO q_learning_seed VALUES
+(0, 16, 'A delivery robot reports its new location after each move. Which part of the RL system supplies that location?', 'The environment', 'The optimizer', 'The action selector', 'The replay sampler'),
+(0, 17, 'A cart observes cell A, issues a right command, and arrives in cell B with a penalty of 2. Which tuple records the transition in state-action-reward-next-state order?', '(A, right, -2, B)', '(B, right, -2, A)', '(A, B, right, -2)', '(A, right, 2, B)'),
+(1, 16, 'In a bandit that chooses among three ads, what is the reward when its goal is to get a click?', 'Whether the displayed ad received a click', 'The number of ads available', 'The ID of the displayed ad', 'The probability of displaying the ad'),
+(1, 17, 'An arm has an estimated mean reward of 3 from four pulls. Its fifth pull pays 8. What is the updated sample mean?', '4', '5.5', '3', '8'),
+(2, 16, 'A student chooses a rarely tried study method to learn whether it works. What kind of choice is this?', 'Exploration', 'Exploitation', 'Discounting', 'Bootstrapping'),
+(2, 17, 'An epsilon-greedy policy has one greedy action among five. It explores uniformly over all actions with probability 0.3. How often does it choose the greedy action?', '0.76', '0.70', '0.06', '0.30'),
+(3, 16, 'Which term describes an MDP transition that has a single possible successor for each state-action pair?', 'Deterministic', 'Partially observed', 'On-policy', 'Undiscounted'),
+(3, 17, 'After an action, an MDP moves to X with probability 0.65 or Y with probability 0.20. If Z is the only other successor, what is its probability?', '0.15', '0.45', '0.20', '0.85'),
+(4, 16, 'What happens to the weight of a reward as it moves farther into the future when gamma is 0.8?', 'Its weight decreases', 'Its weight increases', 'Its weight stays fixed', 'Its weight becomes negative'),
+(4, 17, 'An episode pays rewards 1, 4, and 8 in that order. With gamma = 0.5, what is the return from the start?', '5', '7', '9', '13'),
+(5, 16, 'What does V(s) describe for a fixed policy?', 'The expected return when starting in s and following the policy', 'The chance that s was the preceding state', 'The immediate reward for every action in s', 'The number of times the policy visited s'),
+(5, 17, 'A policy chooses climb with probability 0.75 and wait with probability 0.25 in a state. Their Q-values are 8 and 4. What is the state value under this policy?', '7', '6', '8', '5'),
+(6, 16, 'In a Bellman backup, which quantity multiplies the value of the successor state?', 'The discount factor', 'The exploration rate', 'The replay capacity', 'The number of actions'),
+(6, 17, 'A policy gives two equally likely successors worth 2 and 10. The immediate reward is 1 and gamma is 0.5. What is the Bellman backup?', '4', '6', '7', '3'),
+(7, 16, 'What does policy improvement change after dynamic programming evaluates a policy?', 'Which actions the policy selects', 'The transition probabilities', 'The number of states', 'The observed reward history'),
+(7, 17, 'In a value iteration backup, one action earns 1 and leads to a state worth 8. Another earns 3 and leads to a state worth 2. With gamma at 0.5, what value does the backup assign?', '5', '4', '9', '3'),
+(8, 16, 'When can ordinary episodic Monte Carlo calculate the full return after a visit?', 'After the rest of that episode has been observed', 'Before seeing any subsequent reward', 'As soon as the current state is encoded', 'Only once the transition model is known'),
+(8, 17, 'A state is visited twice in the first episode, yielding returns 9 and 3. In a second episode its sole visit yields 5. What is the first-visit Monte Carlo estimate?', '7', '17/3', '4', '9'),
+(9, 16, 'Why can TD(0) update a state value before the episode ends?', 'It estimates the remaining return using the next state value', 'It observes all final rewards in advance', 'It assigns the same return to every state', 'It uses the entire reward history as the target'),
+(9, 17, 'TD(0) sees reward 1, has V(s) = 2 and V(next) = 8, and uses gamma = 0.5. With a step size of 0.25, what is the updated V(s)?', '2.75', '3.25', '5', '3'),
+(10, 16, 'When SARSA learns using the same policy that generates its transitions, which term describes it?', 'On-policy', 'Off-policy', 'Model-based', 'Monte Carlo'),
+(10, 17, 'SARSA observes reward 1 and samples a successor action worth 2. Another available successor action is worth 10. With gamma at 0.5, what target does SARSA use?', '2', '6', '3', '1'),
+(11, 16, 'Which successor action value enters the Q-learning target?', 'The largest available action value', 'The smallest available action value', 'The value of the oldest action', 'The average of all available action values'),
+(11, 17, 'Q(s,a) is 2 before an update. Reward is 2, the largest next-state action value is 8, gamma is 0.5, and the learning rate is 0.25. What is the updated Q(s,a)?', '3', '6', '2.5', '4'),
+(12, 16, 'Why might a tutor represent a state by a vector of features for value prediction?', 'To share what it learns across states with similar features', 'To guarantee perfect mastery estimates', 'To eliminate the need for a policy', 'To give every state an independent parameter'),
+(12, 17, 'A linear value model without a bias uses weights [1, -2, 0.5] and features [3, 1, 4]. What value does it predict?', '3', '1', '7', '9'),
+(13, 16, 'What does a DQN replay buffer store for later training?', 'Previously observed transitions', 'Only the current network parameters', 'Only the labels of legal actions', 'The full environment model'),
+(13, 17, 'A training transition ends the episode and pays reward -3. The target network predicts a maximum Q of 10 for its stored successor. What target should DQN use?', '-3', '7', '10', '0'),
+(14, 16, 'What is optimized by a policy gradient in an episodic task?', 'The expected return under the policy', 'The number of legal actions', 'The frequency of state resets', 'The size of the state space'),
+(14, 17, 'A policy-gradient update weights a sampled action by its return minus an action-independent baseline. Its return is 3 and the baseline is 5. What is the weight?', '-2', '2', '3', '8'),
+(15, 16, 'Which part of an actor-critic system estimates the value used to judge the actor’s choices?', 'The critic', 'The actor', 'The environment reset', 'The replay index'),
+(15, 17, 'An actor-critic uses a one-step TD error as an advantage estimate. The reward is 3, the current state is worth 5, the next state is worth 6, and gamma is 0.5. What advantage is estimated?', '1', '4', '-2', '6'),
+(16, 16, 'At lambda = 0, how many TD errors contribute to GAE at the current step?', 'One', 'None', 'Two', 'All remaining errors'),
+(16, 17, 'Two TD errors remain in an episode, 2 now and 4 at the next step. If gamma and lambda are both 0.5, what is GAE at the current step?', '3', '2', '4', '6'),
+(17, 16, 'Which policy supplies the denominator in PPO’s probability ratio?', 'The policy that collected the rollout', 'A newly initialized policy', 'A uniformly random policy', 'The critic'),
+(17, 17, 'PPO clips its probability ratio using epsilon = 0.2. If an action’s probability rises from 0.25 to 0.40, what is the clipped ratio?', '1.2', '1.6', '0.8', '0.625'),
+(18, 16, 'Which quantity is hidden when a tutor observes answers under partial observability?', 'The learner’s true mastery', 'The selected question ID', 'The selected answer', 'The time when the attempt was recorded'),
+(18, 17, 'A tutor believes two learners have identical current mastery but different forgetting rates. What additional observation could distinguish the rates?', 'Their answers after the same delay without practice', 'The length of their usernames', 'The current concept ID alone', 'The number of choices on the last item'),
+(19, 16, 'Which score directly measures how much a learner recalls after a simulated day passes?', 'Delayed assessment accuracy', 'The last practice reward', 'The count of prelearn items', 'The number of optimizer updates'),
+(19, 17, 'Two tutors start with prelearn accuracy of 50%. After the same delay one group scores 65% and the other scores 55%. What is the difference in gain between the groups?', '10 percentage points', '15 percentage points', '5 percentage points', '20 percentage points');
+
+ALTER TABLE questions ADD COLUMN IF NOT EXISTS is_training_assessment BOOLEAN NOT NULL DEFAULT FALSE;
+
 DO $seed$
 DECLARE
     rl_curriculum_id BIGINT;
@@ -192,6 +409,7 @@ DECLARE
     has_text_split BOOLEAN;
     split_column TEXT;
     split_expression TEXT;
+    difficulty_expression TEXT;
 BEGIN
     SELECT curriculum_id INTO STRICT rl_curriculum_id
     FROM curricula
@@ -211,16 +429,28 @@ BEGIN
     ELSIF has_text_split THEN
         split_column := 'purpose';
         split_expression :=
-            'CASE WHEN mod(slot, 5) = 0 THEN ''assessment'' ELSE ''practice'' END';
+            'CASE WHEN mod(slot, 5) = 0 OR slot > 15 THEN ''assessment'' ELSE ''practice'' END';
     ELSE
-        ALTER TABLE questions
-            ADD COLUMN IF NOT EXISTS is_assessment BOOLEAN NOT NULL DEFAULT FALSE;
+        IF NOT has_boolean_split THEN
+            ALTER TABLE questions ADD COLUMN is_assessment BOOLEAN NOT NULL DEFAULT FALSE;
+        END IF;
 
         split_column := 'is_assessment';
-        split_expression := 'mod(slot, 5) = 0';
+        split_expression := 'mod(slot, 5) = 0 OR slot > 15';
     END IF;
 
+    SELECT CASE WHEN atttypid IN ('smallint'::regtype, 'integer'::regtype, 'bigint'::regtype)
+        THEN 'tier_level'
+        ELSE 'CASE tier_level WHEN 1 THEN ''easy'' WHEN 2 THEN ''medium'' ELSE ''hard'' END'
+    END INTO STRICT difficulty_expression
+    FROM pg_attribute
+    WHERE attrelid = 'questions'::regclass AND attname = 'difficulty_tier' AND NOT attisdropped;
+
     EXECUTE format($insert$
+        WITH seed_items AS (
+            SELECT *, CASE WHEN slot > 15 THEN slot - 15 ELSE (slot - 1) / 5 + 1 END AS tier_level
+            FROM q_learning_seed
+        ), inserted_questions AS (
         INSERT INTO questions (
             curriculum_id,
             question_id,
@@ -232,40 +462,39 @@ BEGIN
             guessing_prob_c,
             expected_time_sec,
             correct_option_idx,
-            %I
+            %I,
+            is_training_assessment
         )
         SELECT
             $1,
             10000 + 100 * concept_id + slot,
             concept_id,
             prompt,
-            CASE (slot - 1) / 5
-                WHEN 0 THEN 'easy'
-                WHEN 1 THEN 'medium'
-                WHEN 2 THEN 'hard'
-            END,
-            (slot - 1) / 5 - 1,
+            %s,
+            tier_level - 2,
             1.2,
             0.25,
-            25 + 20 * ((slot - 1) / 5),
+            25 + 20 * (tier_level - 1),
             mod(concept_id + slot, 4),
-            %s
-        FROM q_learning_seed
-    $insert$, split_column, split_expression)
+            %s,
+            slot > 15
+        FROM seed_items
+        ON CONFLICT (curriculum_id, question_id) DO NOTHING
+        RETURNING question_id
+        )
+        INSERT INTO question_options (curriculum_id, question_id, option_idx, option_text)
+        SELECT
+            $1,
+            inserted.question_id,
+            mod(item.concept_id + item.slot + choice.position - 1, 4)::INTEGER,
+            choice.option_text
+        FROM q_learning_seed AS item
+        JOIN inserted_questions AS inserted ON inserted.question_id = 10000 + 100 * item.concept_id + item.slot
+        CROSS JOIN LATERAL unnest(ARRAY[
+            item.answer, item.distractor_1, item.distractor_2, item.distractor_3
+        ]) WITH ORDINALITY AS choice(option_text, position)
+    $insert$, split_column, difficulty_expression, split_expression)
     USING rl_curriculum_id;
-
-    INSERT INTO question_options (
-        curriculum_id, question_id, option_idx, option_text
-    )
-    SELECT
-        rl_curriculum_id,
-        10000 + 100 * item.concept_id + item.slot,
-        mod(item.concept_id + item.slot + choice.position - 1, 4)::INTEGER,
-        choice.option_text
-    FROM q_learning_seed AS item
-    CROSS JOIN LATERAL unnest(ARRAY[
-        item.answer, item.distractor_1, item.distractor_2, item.distractor_3
-    ]) WITH ORDINALITY AS choice(option_text, position);
 END;
 $seed$;
 
